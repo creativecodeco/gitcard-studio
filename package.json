@@ -1,6 +1,6 @@
 {
   "name": "gitcard-studio",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "description": "High-performance NestJS & Fastify API server and interactive Astro web frontend for GitCard Studio real-time customizable profile README stats cards, commit habit heatmaps, streak counters, developer ranks, trophies, badges, and metrics tracking.",
   "keywords": [
     "astro",
@@ -35,7 +35,7 @@
     "typeorm",
     "typescript"
   ],
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "build": "pnpm --filter gitcard-studio-frontend build && pnpm --filter gitcard-studio-backend build",
     "start": "pnpm --filter gitcard-studio-backend start",
@@ -59,14 +59,14 @@
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
     "astro-eslint-parser": "3.2.0",
-    "eslint": "10.15.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-astro": "3.2.1",
-    "globals": "17.14.0",
-    "prettier": "3.10.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2"
   }
 }

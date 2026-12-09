@@ -41,13 +41,14 @@ If you discover a potential security vulnerability, please report it privately:
 
 Our codebase implements defense-in-depth security measures aligned with OWASP standards:
 
-- **Strict Input Regex Validation:** All parameters (`username`, `repo`, etc.) are validated at controller and domain use-case layers before processing:
+- **Strict Input Regex Validation:** All parameters (`username`, `repo`, colors, badge labels) are validated at controller and domain use-case layers before processing:
   - Username: `/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i`
-  - Repo: `/^[a-z\d-_.]{1,100}$/i`
-- **XSS & Injection Prevention:** All dynamic values rendered inside SVG cards or HTML previews are strictly sanitized and XML/HTML-escaped.
-- **HTTP Rate Limiting:** Enforced at the HTTP layer via Fastify rate limiting (100 requests per 15 minutes per IP). Rate limit breaches return valid SVG error cards to prevent broken image tags in GitHub READMEs.
-- **Metrics Key Protection:** Admin analytics endpoints under `/api/metrics` require a valid `METRICS_KEY`. Missing keys default to `403 Forbidden`.
-- **Encrypted Token Management:** User OAuth/PAT tokens are encrypted at rest using AES-256-GCM authenticated encryption.
+  - Repo: `/^(?:[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}\/)?[a-z\d-_.]{1,100}$/i`
+- **XSS & Injection Prevention:** All dynamic values rendered inside SVG cards or HTML previews are strictly sanitized and XML/HTML-escaped (`escapeXml`, `sanitizeColor`, `sanitizeBadgeLabel`).
+- **SSRF Protection:** Outbound HTTP requests (such as avatar fetching) validate HTTPS protocol and reject loopback, private, link-local, and internal hostnames/IP ranges.
+- **Tiered HTTP Rate Limiting:** Enforced at the HTTP layer via `@fastify/rate-limit` with separate per-IP buckets (`300 req/min` for general API routes and `60 req/min` for sensitive auth/metrics/token/webhook routes, configurable via `RATE_LIMIT_MAX` and `SENSITIVE_RATE_LIMIT_MAX`). Rate limit breaches on card routes return valid SVG error cards.
+- **Metrics Key Protection:** Admin analytics endpoints under `/api/metrics` require a valid `METRICS_KEY` sent via `x-api-key` header. Missing keys default to `403 Forbidden`.
+- **Encrypted Tokens, Sessions & Client Storage:** User OAuth/PAT tokens are encrypted at rest using versioned AES-256-GCM; sessions use `HttpOnly; SameSite=Lax; Secure` cookies (`gcs_session`); client storage is AEAD-encrypted with a real-time anti-tampering guard; HTTP logs mask IP addresses and purge after 90 days.
 - **Non-Root Container Execution:** Docker builds run under the non-privileged `node` user.
 
 ---
@@ -87,8 +88,8 @@ Si descubres una vulnerabilidad de seguridad, por favor infórmala de manera pri
 
 ### 🔒 Medidas de Seguridad del Sistema (Alineación OWASP)
 
-- **Validación Estricta por Expresiones Regulares:** Todos los parámetros del API se validan en los controladores y casos de uso antes de su procesamiento.
-- **Prevención de XSS e Inyecciones:** Los insumos de usuario incluidos en tarjetas SVG son sanitizados y escapados para XML/HTML.
-- **Rate Limiting y Helmet:** Límite de 100 peticiones cada 15 minutos con respuestas de tarjeta SVG legibles y cabeceras de seguridad Helmet.
-- **Protección de Métricas:** Los endpoints `/api/metrics` responden con `403 Forbidden` si no se especifica una variable `METRICS_KEY` válida.
-- **Cifrado de Tokens:** Los tokens OAuth/PAT se cifran en reposo con AES-256-GCM.
+- **Validación Estricta por Expresiones Regulares:** Todos los parámetros del API (`username`, `repo` incluyendo `owner/repo`, colores y etiquetas) se validan en los controladores y casos de uso antes de su procesamiento.
+- **Prevención de XSS, Inyecciones y SSRF:** Los insumos de usuario incluidos en tarjetas SVG son sanitizados y escapados para XML/HTML, y las peticiones HTTP salientes validan protocolo HTTPS y bloquean hosts/IPs privadas o internas.
+- **Rate Limiting por Niveles y Helmet:** Control de tasa con `@fastify/rate-limit` separado por buckets (`300 req/min` general y `60 req/min` rutas sensibles, configurable por entorno), devolviendo tarjetas SVG legibles ante bloqueos y aplicando cabeceras seguras con Helmet.
+- **Protección de Métricas:** Los endpoints `/api/metrics` exigen `METRICS_KEY` mediante la cabecera `x-api-key` y responden con `403 Forbidden` si la variable no está configurada.
+- **Cifrado de Tokens, Sesiones y Retención:** Los tokens OAuth/PAT se cifran en reposo con AES-256-GCM versionado, las sesiones emplean cookies `HttpOnly; SameSite=Lax; Secure` (`gcs_session`), el almacenamiento del cliente usa cifrado AEAD con protección anti-tampering y los logs técnicos enmascaran IPs con purga a 90 días.

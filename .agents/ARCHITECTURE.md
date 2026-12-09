@@ -4,20 +4,20 @@
 
 ---
 
-## Estado actual: 2026-11-17 (v1.23.0)
+## Estado actual: 2026-12-09 (v1.24.0)
 
 ### Stack
 
 | Capa            | Tecnología                         | Versión                 |
 | --------------- | ---------------------------------- | ----------------------- |
 | Runtime         | Node.js                            | 24                      |
-| Backend         | NestJS + Fastify + TypeScript      | 12.6.0 / 5.12.8 / 7.0.2 |
-| Frontend        | Astro (SSG estático)               | 7.4.13                  |
-| Base de datos   | PostgreSQL + TypeORM               | 8.23.1 / 1.1.3          |
-| Package Manager | pnpm (monorepo)                    | 12.23.0                 |
+| Backend         | NestJS + Fastify + TypeScript      | 12.6.3 / 5.12.8 / 7.0.2 |
+| Frontend        | Astro (SSG estático)               | 7.4.14                  |
+| Base de datos   | PostgreSQL + TypeORM               | 8.23.1 / 1.1.4          |
+| Package Manager | pnpm (monorepo)                    | 12.28.0                 |
 | Contenedor      | Docker multi-stage, node:24-alpine | —                       |
 | CSS             | Vanilla CSS (global.css)           | —                       |
-| Tests           | Vitest                             | 5.1.1                   |
+| Tests           | Vitest                             | 5.1.2                   |
 
 ---
 
@@ -38,7 +38,7 @@ gitcard-studio/
 │   │   │   ├── config/           # Validación estricta de entorno con class-validator (env.config.ts)
 │   │   │   ├── database/         # TypeORM DataSource + entidades PostgreSQL
 │   │   │   ├── filters/          # AllExceptionsFilter
-│   │   │   ├── i18n/             # Internacionalización backend (es / en)
+│   │   │   ├── i18n/             # Internacionalización backend (7 idiomas en presentadores: es, en, fr, de, pt, ja, zh)
 │   │   │   ├── logging/          # Logger estructurado Winston y formateador
 │   │   │   └── security/        # AES-256 token encryption, consent fingerprint, scope validation
 │   │   ├── modules/              # NestJS Feature Modules & Controllers
@@ -46,7 +46,7 @@ gitcard-studio/
 │   │   │   ├── auth/             # AuthModule & AuthController (/api/auth/*, /api/users/me/*)
 │   │   │   ├── cards/            # CardsModule & CardsController (/api/stats, /api/languages, /api/commit-activity, etc.)
 │   │   │   ├── metrics/          # MetricsModule & MetricsController (/api/metrics, /api/config)
-│   │   │   ├── root/             # RootController (GET /, /health, /admin/metrics, /help, /privacy)
+│   │   │   ├── root/             # RootController (GET /, /health, /admin/metrics, /help, /help/:slug, /privacy, /terms)
 │   │   │   ├── tokens/           # TokensModule & TokensController (/api/tokens/*, /api/users/purge, /api/users/export)
 │   │   │   └── webhooks/         # WebhooksModule & WebhooksController (/api/webhooks/github)
 │   │   ├── use-cases/            # Use cases puros (cards, history, metrics, tokens, users)
@@ -60,11 +60,11 @@ gitcard-studio/
 │   ├── src/
 │   │   ├── layouts/BaseLayout.astro  # DNS prefetch, Google Analytics gtag, CSP-compatible meta tags
 │   │   ├── components/               # CardPreview, ThemeToggle, PrivateTokenModal, Footer
-│   │   ├── pages/                    # index.astro, help.astro, privacy.astro, sitemap.xml.ts
+│   │   ├── pages/                    # index, help/*, privacy, terms, admin/metrics, sitemap.xml.ts
 │   │   └── styles/global.css
 │   └── tests/                    # Vitest tests frontend (4 archivos, 15 tests pasados)
 ├── Dockerfile                    # Multi-stage: builder + runner (non-root node user)
-├── pnpm-workspace.yaml           # Config monorepo + allowBuilds + minimumReleaseAgeExclude
+├── pnpm-workspace.yaml           # Config monorepo + overrides (:peer) + allowBuilds + minimumReleaseAgeExclude
 └── .agents/
     ├── AGENTS.md                 # Reglas de seguridad y patrones para agentes de IA
     ├── ARCHITECTURE.md           # Este archivo — ADR del proyecto
@@ -91,7 +91,8 @@ gitcard-studio/
 | GET    | `/api/timeline-matrix`              | `CardsController.getTimelineMatrix`      | Pública, SVG                                               |
 | GET    | `/api/badge`                        | `CardsController.getBadge`               | Pública, SVG estilo Shields.io                             |
 | GET    | `/api/views`                        | `CardsController.getProfileViews`        | Pública, `no-cache`, SVG                                   |
-| GET    | `/api/top-repos`                    | `CardsController.getTopRepos`            | Pública, CORS `*`, SVG                                     |
+| GET    | `/api/top-repos`                    | `CardsController.getTopRepos`            | Pública, CORS `*`, SVG / PNG                               |
+| GET    | `/api/tech-stack`                   | `CardsController.getTechStack`           | Pública, CORS `*`, SVG / PNG                               |
 | GET    | `/api/v1/user/stats`                | `ApiV1Controller.getUserStatsJson`       | Pública, JSON agregado                                     |
 | GET    | `/api/auth/github`                  | `AuthController.initiateGitHubAuth`      | Redirección OAuth GitHub App                               |
 | GET    | `/api/auth/github/callback`         | `AuthController.handleGitHubCallback`    | Callback OAuth GitHub App                                  |
@@ -116,6 +117,7 @@ gitcard-studio/
 | GET    | `/help`                             | `RootController.getHelp`                 | UI de ayuda y documentación                                |
 | GET    | `/help/:slug`                       | `RootController.getHelpSubPage`          | UI de subpáginas de ayuda                                  |
 | GET    | `/privacy`                          | `RootController.getPrivacy`              | UI de política de privacidad                               |
+| GET    | `/terms`                            | `RootController.getTerms`                | UI de términos y condiciones de servicio                   |
 | GET    | `/`                                 | `RootController.getRoot`                 | Servido dinámicamente con SEO sanitizado                   |
 
 ---

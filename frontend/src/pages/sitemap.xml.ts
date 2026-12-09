@@ -1,6 +1,6 @@
 export async function GET() {
   const siteUrl = 'https://gitcard-studio.creativecode.com.co';
-  const lastmod = '2026-07-20';
+  const lastmod = '2026-12-09';
   const pages = [
     { loc: '/', changefreq: 'monthly', priority: '1.0' },
     { loc: '/help', changefreq: 'monthly', priority: '0.8' },
@@ -8,7 +8,9 @@ export async function GET() {
     { loc: '/help/tokens', changefreq: 'monthly', priority: '0.8' },
     { loc: '/help/security', changefreq: 'monthly', priority: '0.8' },
     { loc: '/help/revocation', changefreq: 'monthly', priority: '0.8' },
-    { loc: '/privacy.html', changefreq: 'monthly', priority: '0.7' }
+    { loc: '/help/organizations', changefreq: 'monthly', priority: '0.8' },
+    { loc: '/privacy', changefreq: 'monthly', priority: '0.7' },
+    { loc: '/terms', changefreq: 'monthly', priority: '0.7' }
   ];
 
   const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>

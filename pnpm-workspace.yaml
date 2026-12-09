@@ -3,13 +3,9 @@ packages:
   - 'frontend'
 
 overrides:
-  fastify: '5.12.8'
-  happy-dom: '21.0.4'
-
-peerDependencyRules:
-  allowedVersions:
-    ioredis: '6.1.0'
-    typescript: '7.0.2'
+  '@nestjs/platform-fastify>@fastify/static:peer': '11.0.0'
+  '@astrojs/check>typescript:peer': '7.0.2'
+  '@volar/*>typescript:peer': '7.0.2'
 
 allowBuilds:
   esbuild: true
@@ -17,18 +13,18 @@ allowBuilds:
   sqlite3: true
 
 minimumReleaseAgeExclude:
-  - '@typescript-eslint/eslint-plugin@8.74.0'
-  - '@typescript-eslint/parser@8.74.0'
-  - '@typescript-eslint/project-service@8.74.0'
-  - '@typescript-eslint/scope-manager@8.74.0'
-  - '@typescript-eslint/tsconfig-utils@8.74.0'
-  - '@typescript-eslint/type-utils@8.74.0'
-  - '@typescript-eslint/types@8.74.0'
-  - '@typescript-eslint/typescript-estree@8.74.0'
-  - '@typescript-eslint/utils@8.74.0'
-  - '@typescript-eslint/visitor-keys@8.74.0'
-  - astro@7.4.13
-  - prettier@3.10.1
+  - '@typescript-eslint/eslint-plugin@8.75.0'
+  - '@typescript-eslint/parser@8.75.0'
+  - '@typescript-eslint/project-service@8.75.0'
+  - '@typescript-eslint/scope-manager@8.75.0'
+  - '@typescript-eslint/tsconfig-utils@8.75.0'
+  - '@typescript-eslint/type-utils@8.75.0'
+  - '@typescript-eslint/types@8.75.0'
+  - '@typescript-eslint/typescript-estree@8.75.0'
+  - '@typescript-eslint/utils@8.75.0'
+  - '@typescript-eslint/visitor-keys@8.75.0'
+  - astro@7.4.14
+  - prettier@3.10.2
   - happy-dom@21.0.4
   - '@astrojs/compiler-binding-android-arm64@0.5.3'
   - '@astrojs/compiler-binding-darwin-arm64@0.5.3'
@@ -43,18 +39,18 @@ minimumReleaseAgeExclude:
   - '@astrojs/compiler-binding@0.5.3'
   - '@astrojs/compiler-rs@0.5.3'
   - '@fastify/rate-limit@11.3.0'
-  - '@fastify/compress@9.3.0'
+  - '@fastify/compress@9.3.1'
   - '@fastify/etag@6.2.2'
-  - '@fastify/static@10.1.12'
+  - '@fastify/static@11.0.0'
   - '@types/pg@8.23.1'
-  - '@types/node@26.6.7'
-  - '@fastify/helmet@13.2.0'
+  - '@types/node@26.6.11'
+  - '@fastify/helmet@13.2.1'
   - fastify@5.12.8
   - dotenv@18.0.10
-  - typeorm@1.1.3
-  - tsc-alias@1.9.10
+  - typeorm@1.1.4
+  - tsc-alias@1.9.12
   - prettier-plugin-astro@1.1.2
-  - '@astrojs/internal-helpers@0.13.2'
+  - '@astrojs/internal-helpers@0.13.3'
   - '@astrojs/markdown-satteri@0.4.10'
   - '@bruits/satteri-android-arm64@0.11.7'
   - '@bruits/satteri-darwin-arm64@0.11.7'
@@ -68,31 +64,36 @@ minimumReleaseAgeExclude:
   - '@bruits/satteri-win32-arm64-msvc@0.11.7'
   - '@bruits/satteri-win32-x64-msvc@0.11.7'
   - satteri@0.11.7
-  - '@nestjs/common@12.6.0'
-  - '@nestjs/core@12.6.0'
-  - '@nestjs/platform-fastify@12.6.0'
-  - '@nestjs/testing@12.6.0'
+  - '@nestjs/common@12.6.3'
+  - '@nestjs/core@12.6.3'
+  - '@nestjs/platform-fastify@12.6.3'
+  - '@nestjs/testing@12.6.3'
   - typescript@7.0.2
   - tsx@4.23.15
-  - eslint@10.15.0
-  - '@playwright/test@1.65.1'
-  - vitest@5.1.1
-  - playwright-core@1.65.1
-  - playwright@1.65.1
+  - eslint@10.16.0
+  - eslint-config-prettier@10.2.0
+  - eslint-plugin-astro@3.2.3
+  - globals@17.15.0
+  - '@playwright/test@1.65.2'
+  - vitest@5.1.2
+  - playwright-core@1.65.2
+  - playwright@1.65.2
   - astro-eslint-parser@3.2.0
-  - '@pnpm/exe.android-arm64@12.23.0'
-  - '@pnpm/exe.android-x64@12.23.0'
-  - '@pnpm/exe.darwin-arm64@12.23.0'
-  - '@pnpm/exe.darwin-x64@12.23.0'
-  - '@pnpm/exe.freebsd-x64@12.23.0'
-  - '@pnpm/exe.linux-arm64-musl@12.23.0'
-  - '@pnpm/exe.linux-arm64@12.23.0'
-  - '@pnpm/exe.linux-ppc64@12.23.0'
-  - '@pnpm/exe.linux-riscv64@12.23.0'
-  - '@pnpm/exe.linux-s390x@12.23.0'
-  - '@pnpm/exe.linux-x64-musl@12.23.0'
-  - '@pnpm/exe.linux-x64@12.23.0'
-  - '@pnpm/exe.win32-arm64@12.23.0'
-  - '@pnpm/exe.win32-x64@12.23.0'
-  - pnpm@12.23.0
+  - '@pnpm/exe.android-arm64@12.28.0'
+  - '@pnpm/exe.android-x64@12.28.0'
+  - '@pnpm/exe.darwin-arm64@12.28.0'
+  - '@pnpm/exe.darwin-x64@12.28.0'
+  - '@pnpm/exe.freebsd-x64@12.28.0'
+  - '@pnpm/exe.linux-arm64-musl@12.28.0'
+  - '@pnpm/exe.linux-arm64@12.28.0'
+  - '@pnpm/exe.linux-loong64@12.28.0'
+  - '@pnpm/exe.linux-ppc64@12.28.0'
+  - '@pnpm/exe.linux-riscv64@12.28.0'
+  - '@pnpm/exe.linux-s390x@12.28.0'
+  - '@pnpm/exe.linux-x64-musl@12.28.0'
+  - '@pnpm/exe.linux-x64@12.28.0'
+  - '@pnpm/exe.win32-arm64@12.28.0'
+  - '@pnpm/exe.win32-x64@12.28.0'
+  - pnpm@12.28.0
   - '@fastify/cors@11.4.3'
+  - ioredis@6.1.1

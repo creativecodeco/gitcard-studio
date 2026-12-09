@@ -2,6 +2,24 @@
 
 Todos los cambios notables en este proyecto serán documentados en este archivo.
 
+## [1.24.0] - 2026-12-09
+
+### ✨ Documentación, Páginas Legales, Centro de Ayuda y Optimización del Monorepo
+
+- **Endpoint de Términos de Servicio y Centro de Ayuda Actualizado**:
+  - Agregada ruta dedicada `GET /terms` en `RootController` y actualizadas las páginas legales (`terms.astro`, `privacy.astro`) y las 5 guías del Centro de Ayuda (`/help/*`).
+  - Corregido el renderizado HTML de etiquetas `<code>` y `<em>` en `terms.astro` y `privacy.astro`, añadida declaración explícita de analítica agregada (Google Analytics 4) en `privacy.astro` y sincronizado `sitemap.xml.ts` incluyendo `/help/organizations` y `/terms`.
+- **Rediseño de README Multilingüe y Captura Real del Studio**:
+  - Separada la documentación en [README.md](./README.md) (inglés) y [README.es.md](./README.es.md) (español) eliminando la duplicación de tarjetas SVG en vivo.
+  - Incorporada captura en alta definición del Live Studio (`docs/studio-preview.png`) y documentación completa de los 15 endpoints, 18 temas + paleta personalizada, exportación SVG/PNG y soporte de 7 idiomas.
+- **Actualización de Políticas de Seguridad y Arquitectura**:
+  - Actualizado [SECURITY.md](./SECURITY.md) con el rate limiting por niveles (`300 req/min` general y `60 req/min` sensible), validación regex `owner/repo`, protección SSRF, cookies `HttpOnly` (`gcs_session`), almacenamiento cifrado AEAD y retención anonimizada a 90 días.
+  - Sincronizados `.agents/ARCHITECTURE.md` y `CONTRIBUTING.md`.
+- **Actualización de Dependencias, Overrides `:peer` y Optimización de Tests**:
+  - Actualizado `pnpm` a **`12.28.0`** (monorepo y `Dockerfile`), `@nestjs/*` (`12.6.3`), `@fastify/static` (`11.0.0`, con bloqueo de dotfiles por defecto), `@fastify/compress` (`9.3.1`), `@fastify/helmet` (`13.2.1`), `ioredis` (`6.1.1`), `typeorm` (`1.1.4`), `astro` (`7.4.14`), `vitest` (`5.1.2`), `@playwright/test` (`1.65.2`), `eslint` (`10.16.0`), `@typescript-eslint/*` (`8.75.0`) y `prettier` (`3.10.2`).
+  - Migrado el bloque deprecado `peerDependencyRules` a `overrides` con selectores `:peer` y versiones exactas en `pnpm-workspace.yaml`, eliminando overrides redundantes (`fastify`, `happy-dom`) y pasando `pnpm peers check` con 0 incidencias.
+  - Habilitada la ejecución paralela de suites en `backend/vitest.config.mts` (`fileParallelism: true`) y mocking de `fetch` en `sponsorsCard.test.ts`, reduciendo el tiempo de pruebas de backend de ~7.5s a ~1.3s.
+
 ## [1.23.0] - 2026-11-17
 
 ### ⚡ Refinamiento de Métricas de Actividad y Caché de Alto Rendimiento
@@ -865,4 +883,4 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 ---
 
-**Versión actualmente expuesta / en producción:** v1.23.0
+**Versión actualmente expuesta / en producción:** v1.24.0

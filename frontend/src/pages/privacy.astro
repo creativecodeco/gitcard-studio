@@ -41,7 +41,7 @@ import Footer from '../components/Footer.astro';
     <div class="privacy-header">
       <h2>Política de Privacidad</h2>
       <p style="color: var(--text-secondary); margin-top: 10px">
-        Última actualización: 17 de Noviembre, 2026. Transparencia, blindaje criptográfico y control
+        Última actualización: 9 de Diciembre, 2026. Transparencia, blindaje criptográfico y control
         sobre tu huella digital.
       </p>
     </div>
@@ -125,9 +125,10 @@ import Footer from '../components/Footer.astro';
           <strong>Historial de Estadísticas y Métricas de Proyectos</strong>: Registramos
           instantáneas de rendimiento (commits, estrellas, Pull Requests, issues y lenguajes
           utilizados) a intervalos mínimos de 12 horas por usuario, así como contadores personales
-          de visitas al perfil (`profile_views`) y visitas de repositorios (`repo_metrics`), junto
-          con los contadores de renderizado de tarjetas. Este historial se utiliza exclusivamente
-          para mantener los datos de visualización disponibles y cargados ágilmente.
+          de visitas al perfil (<code>profile_views</code>) y visitas de repositorios (
+          <code>repo_metrics</code>), junto con los contadores de renderizado de tarjetas. Este
+          historial se utiliza exclusivamente para mantener los datos de visualización disponibles y
+          cargados ágilmente.
         </li>
         <li>
           <strong>Métricas de Uso y Logs Técnicos Anonimizados</strong>: Contador de renders para
@@ -298,6 +299,13 @@ import Footer from '../components/Footer.astro';
           <code>gcs_session</code>) son exclusivamente de naturaleza técnica para la validación de
           sesión OAuth, configuradas con directivas <code>HttpOnly; SameSite=Lax; Secure</code> para
           proteger contra secuestro de sesión y ataques XSS.
+        </li>
+        <li>
+          <strong>Analítica Web Agregada (Google Analytics 4)</strong>: El estudio web utiliza
+          Google Analytics 4 únicamente para métricas agregadas de tráfico y rendimiento de la
+          plataforma (sin fines publicitarios ni venta de datos). Puedes bloquear o deshabilitar
+          esta telemetría en cualquier momento desde la configuración de tu navegador o mediante
+          extensiones de privacidad sin afectar la generación de tarjetas.
         </li>
       </ul>
     </section>

@@ -35,7 +35,7 @@ Copy the environment template:
 ```bash
 cp .env.example .env
 ```
-Fill in required keys manually (`GITHUB_TOKEN`, `METRICS_KEY`). **Never check in `.env` files.**
+Fill in required keys manually (`GITHUB_TOKEN`, `ENCRYPTION_KEY`, `METRICS_KEY`). **Never check in `.env` files.**
 
 #### 3. Running Development Servers
 ```bash
@@ -104,7 +104,7 @@ pnpm install
 ```bash
 cp .env.example .env
 ```
-Configura manualmente las llaves necesarias (`GITHUB_TOKEN`, `METRICS_KEY`). **Nunca incluyas archivos `.env` con secretos en tus commits.**
+Configura manualmente las llaves necesarias (`GITHUB_TOKEN`, `ENCRYPTION_KEY`, `METRICS_KEY`). **Nunca incluyas archivos `.env` con secretos en tus commits.**
 
 #### 3. Ejecución en Desarrollo
 ```bash
